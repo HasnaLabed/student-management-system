@@ -67,6 +67,30 @@ def students_page():
         ).fetchall()
     return render_template("students.html", students=students, q=q)
 
+
+@app.route("/students/view/<int:id>")
+def view_student(id):
+    with get_db() as db:
+        student = db.execute(
+            "SELECT * FROM students WHERE id=?", (id,)
+        ).fetchone()
+
+        if student is None:
+            return "Student not found", 404
+
+        grades = db.execute("""
+            SELECT courses.name AS course, courses.code, grades.grade
+            FROM grades
+            JOIN courses ON courses.id = grades.course_id
+            WHERE grades.student_id = ?
+        """, (id,)).fetchall()
+
+    return render_template(
+        "student_details.html",
+        student=student,
+        grades=grades
+    )
+
 @app.route("/students/edit/<int:id>", methods=["GET", "POST"])
 def edit_student(id):
     with get_db() as db:
