@@ -1,0 +1,29 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h1>Edit Student</h1>
+
+<form method="post" class="panel">
+    <h2>Update Student Information</h2>
+
+    <input name="student_number"
+           value="{{ student.student_number }}"
+           placeholder="Student Number" required>
+
+    <input name="name"
+           value="{{ student.name }}"
+           placeholder="Full Name" required>
+
+    <input name="email"
+           type="email"
+           value="{{ student.email }}"
+           placeholder="Email" required>
+
+    <input name="department"
+           value="{{ student.department }}"
+           placeholder="Department" required>
+
+    <button type="submit">Save Changes</button>
+    <a class="button" href="/students">Cancel</a>
+</form>
+{% endblock %}

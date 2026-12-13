@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<h1>Dashboard</h1><p class="muted">University academic management overview</p>
+<div class="cards"><div class="card"><span>Total Students</span><strong>{{ students }}</strong></div><div class="card"><span>Total Courses</span><strong>{{ courses }}</strong></div><div class="card"><span>Recorded Grades</span><strong>{{ grades }}</strong></div></div>
+<h2>Quick access</h2><div class="actions"><a class="button" href="/students">Manage Students</a><a class="button" href="/courses">Manage Courses</a><a class="button" href="/grades">Manage Grades</a></div>
+{% endblock %}
