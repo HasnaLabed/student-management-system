@@ -1,0 +1,43 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Student Details</h1>
+
+<div class="panel">
+    <h2>{{ student.name }}</h2>
+
+    <p><strong>Student Number:</strong> {{ student.student_number }}</p>
+    <p><strong>Email:</strong> {{ student.email }}</p>
+    <p><strong>Department:</strong> {{ student.department }}</p>
+
+    <a class="button" href="/students/edit/{{ student.id }}">Edit Student</a>
+    <a class="button" href="/students">Back to Students</a>
+</div>
+
+<div class="panel">
+    <h2>Academic Records</h2>
+
+    <table>
+        <tr>
+            <th>Course</th>
+            <th>Course Code</th>
+            <th>Grade / 20</th>
+        </tr>
+
+        {% for grade in grades %}
+        <tr>
+            <td>{{ grade.course }}</td>
+            <td>{{ grade.code }}</td>
+            <td>{{ grade.grade }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="3">No academic records available.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}
